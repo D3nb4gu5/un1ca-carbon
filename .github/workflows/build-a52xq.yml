@@ -28,7 +28,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr build-essential cmake ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev
+          sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr build-essential cmake ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev webp ffmpeg protobuf-compiler
 
       - name: Cache UN1CA dependencies
         id: cache-deps
