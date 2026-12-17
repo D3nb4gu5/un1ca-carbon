@@ -72,7 +72,8 @@ jobs:
           python3 -m venv "$TOOLS_DIR/venv"
           source "$TOOLS_DIR/venv/bin/activate"
           pip install --upgrade pip
-          pip install git+https://github.com || pip install samloader
+          pip install requests tqdm urllib3 pycryptodomex
+          pip install "git+https://github.com/martinetd/samloader.git" 
           deactivate
           cd core_unica && ./external/make.sh && cd ..
       - name: Cache extracted firmwares
