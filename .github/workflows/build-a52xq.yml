@@ -63,7 +63,7 @@ jobs:
           printf '#!/bin/bash\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > "$TOOLS_DIR/bin/apktool"
           chmod +x "$TOOLS_DIR/bin/apktool"
 
-          MAKE_SH=$(find . -path "cd core_unica */external/make.sh*/external/make.sh ./external/make.sh */external/make.sh*/external/make.sh cd .." | head -n 1)
+          MAKE_SH="core_unica/external/make.sh"
           if [ -n "$MAKE_SH" ]; then
             sed -i 's/^APKTOOL=true/APKTOOL=false/g' "$MAKE_SH"
             sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
