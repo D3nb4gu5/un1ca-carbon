@@ -48,7 +48,10 @@ jobs:
           git submodule update --init --recursive || true
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           mkdir -p target platform
-          ln -sfn "$PWD/core_unica/unica" unica
+          mkdir -p unica
+          ln -sfn "$PWD/carbon_ours/configs" unica/configs
+          ln -sfn "$PWD/core_unica/scripts" scripts
+          ln -sfn "$PWD/core_unica/external" external
           ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
           ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
           source ./core_unica/buildenv.sh a52xq
@@ -79,7 +82,10 @@ jobs:
         run: |
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           mkdir -p target platform
-          ln -sfn "$PWD/core_unica/unica" unica
+          mkdir -p unica
+          ln -sfn "$PWD/carbon_ours/configs" unica/configs
+          ln -sfn "$PWD/core_unica/scripts" scripts
+          ln -sfn "$PWD/core_unica/external" external
           ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
           ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
           source ./core_unica/buildenv.sh a52xq
