@@ -69,7 +69,7 @@ jobs:
             sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
           fi
 
-          ./core_unica/scripts/build_dependencies.sh
+          ./external/make.sh
       - name: Cache extracted firmwares
         id: cache-fw
         uses: actions/cache@v4
