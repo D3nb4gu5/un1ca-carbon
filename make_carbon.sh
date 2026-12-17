@@ -16,7 +16,7 @@
 set -eo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DEVICE="dm1q"
+TARGET_DEVICE="a52xq"
 
 # Configurable Telemetry Debloater (default: true)
 # Can be toggled via environment variable: DEBLOAT_TELEMETRY=false ./make_carbon.sh
@@ -101,8 +101,8 @@ for cfg in "$ROOT_DIR"/carbon_ours/configs/*.sh; do
 done
 
 # 2. Target links
-rm -f "$ROOT_DIR/target/dm1q"
-ln -s "$ROOT_DIR/carbon_ours/target_dm1q" "$ROOT_DIR/target/dm1q"
+rm -f "$ROOT_DIR/target/a52xq"
+ln -s "$ROOT_DIR/carbon_ours/target_a52xq" "$ROOT_DIR/target/a52xq"
 
 # 3. Vendors modules links
 rm -f "$ROOT_DIR/unica/mods/rezoss" "$ROOT_DIR/unica/mods/hma" "$ROOT_DIR/unica/patches/signature" "$ROOT_DIR/unica/mods/cosine"
@@ -116,7 +116,7 @@ rm -f "$ROOT_DIR/unica/mods/settings" "$ROOT_DIR/unica/mods/telemetry_debloat" "
 ln -s "$ROOT_DIR/carbon_ours/branding_settings" "$ROOT_DIR/unica/mods/settings"
 ln -s "$ROOT_DIR/carbon_ours/telemetry_debloat" "$ROOT_DIR/unica/mods/telemetry_debloat"
 ln -s "$ROOT_DIR/carbon_ours/bootanimation" "$ROOT_DIR/unica/mods/carbon_bootanim"
-ln -s "$ROOT_DIR/carbon_ours/kernel_engine" "$ROOT_DIR/unica/mods/kernel_engine"
+# skip dm1q kernel_engine
 
 echo "✔ Architecture tree verified and linked."
 echo "Starting ROM build for $TARGET_DEVICE..."

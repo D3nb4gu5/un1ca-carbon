@@ -1,0 +1,68 @@
+name: Build UN1CA Carbon IX (a52xq + Blitzhagen Kernel)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Maximize disk space & setup 16GB swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo swapoff -a || true
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          df -h && free -h
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr
+
+      - name: Build UN1CA dependencies
+        run: |
+          chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
+          ./core_unica/scripts/build_dependencies.sh
+
+      - name: Download & extract firmwares
+        run: |
+          source ./core_unica/buildenv.sh a52xq || true
+          mkdir -p target
+          ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
+          ./core_unica/scripts/download_fw.sh --ignore-source --ignore-target || ./core_unica/scripts/download_fw.sh
+          ./core_unica/scripts/extract_fw.sh
+
+      - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
+        run: |
+          BOOT_IMG=$(find out/fw/a52xq -name "boot.img" | head -n 1)
+          echo "Found stock boot.img: $BOOT_IMG"
+          MAGISKBOOT=$(find . -name "magiskboot" -type f | head -n 1)
+          chmod +x "$MAGISKBOOT"
+          mkdir -p kernel_repack && cd kernel_repack
+          cp "$OLDPWD/$BOOT_IMG" boot.img
+          "$OLDPWD/$MAGISKBOOT" unpack boot.img
+          cp "$OLDPWD/carbon_ours/kernel_a52xq/Image-dtb" kernel
+          "$OLDPWD/$MAGISKBOOT" repack boot.img new-boot.img
+          cp new-boot.img "$OLDPWD/$BOOT_IMG"
+          cd "$OLDPWD" && rm -rf kernel_repack
+          echo "Successfully repacked boot.img with Blitzhagen Android 17 kernel!"
+
+      - name: Build UN1CA Carbon ROM
+        run: |
+          ./make_carbon.sh
+
+      - name: Split & Upload ROM to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: carbon-a52xq-${{ github.run_number }}
+          name: UN1CA Carbon IX - Galaxy A52 5G (Build #${{ github.run_number }})
+          files: out/*.zip*
