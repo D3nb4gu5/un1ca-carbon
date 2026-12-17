@@ -75,7 +75,9 @@ jobs:
           source "$TOOLS_DIR/venv/bin/activate"
           pip install --upgrade pip
           pip install requests tqdm urllib3 pycryptodomex
-          pip install "git+https://github.com/martinetd/samloader.git" 
+          pip install "git+https://github.com/martinetd/samloader.git"
+          
+          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\nif [[ "$*" != *" -i "* ]] && [ $# -ge 5 ]; then\n  exec "$(dirname "$0")/samloader.orig" "$1" "$2" "$3" "$4" -i "$5" "${@:6}"\nelse\n  exec "$(dirname "$0")/samloader.orig" "$@"\nfi\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
           deactivate
           
       - name: Cache extracted firmwares
@@ -99,7 +101,7 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           source "$TOOLS_DIR/venv/bin/activate" || true
           SOURCE_FIRMWARE="SM-S911B/EUX/352599501234564"
-          sed -i 's/samloader -m "\([^"]*\)" -r "\([^"]*\)" "\([^"]*\)"/samloader -m "\1" -r "\2" -i "\3"/g' ./core_unica/scripts/download_fw.sh
+
 
           ./core_unica/scripts/download_fw.sh --ignore-source
 
