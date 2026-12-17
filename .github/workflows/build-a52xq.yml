@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          git submodule update --init --recursive git submodule update --init --recursivegit submodule update --init --recursive git -C core_unica submodule update --init --recursive || true
+ [ -f core_unica/external/make.sh ] || (rm -rf core_unica/external && git clone --depth 1 --recursive https://github.com /tmp/k4 && cp -r /tmp/k4/external core_unica/external)
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           mkdir -p target platform
           mkdir -p unica
