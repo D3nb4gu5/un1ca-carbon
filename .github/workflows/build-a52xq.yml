@@ -98,7 +98,8 @@ jobs:
           ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
           source ./core_unica/buildenv.sh a52xq
           source "$TOOLS_DIR/venv/bin/activate" || true
-          ./core_unica/scripts/download_fw.sh
+          SOURCE_FIRMWARE="SM-S911B/EUX/352599501234564"
+          ./core_unica/scripts/download_fw.sh --ignore-source
           ./core_unica/scripts/extract_fw.sh
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
