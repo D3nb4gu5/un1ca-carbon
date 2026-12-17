@@ -26,7 +26,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr
+          sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr build-essential cmake ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev
 
       - name: Cache UN1CA dependencies
         id: cache-deps
@@ -35,16 +35,35 @@ jobs:
           path: |
             core_unica/out/tools
             out/tools
-          key: carbon-deps-a52xq-v1
+          key: carbon-deps-a52xq-v2
 
       - name: Build UN1CA dependencies
         if: steps.cache-deps.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -e
           chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
           mkdir -p target platform
           ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
           ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
           source ./core_unica/buildenv.sh a52xq
+          mkdir -p "$TOOLS_DIR/bin"
+
+          # Unduh Apktool v3.0.3 resmi (hindari error build Gradle)
+          u1="https://github.com"
+          curl -fL --retry 3 -o "$TOOLS_DIR/bin/apktool.jar" "${u1}/apktool_3.0.3.jar"
+          test -s "$TOOLS_DIR/bin/apktool.jar"
+          printf '#!/bin/bash\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > "$TOOLS_DIR/bin/apktool"
+          chmod +x "$TOOLS_DIR/bin/apktool"
+
+          # Nonaktifkan build Apktool dari sumber & aktifkan SignApk
+          MAKE_SH=$(find . -path "*/external/make.sh" | head -n 1)
+          if [ -n "$MAKE_SH" ]; then
+            sed -i 's/^APKTOOL=true/APKTOOL=false/g' "$MAKE_SH"
+            sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
+          fi
+
           ./core_unica/scripts/build_dependencies.sh
 
       - name: Cache extracted firmwares
@@ -58,9 +77,10 @@ jobs:
         if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
           chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
-          source ./core_unica/buildenv.sh a52xq || true
-          mkdir -p target
+          mkdir -p target platform
           ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
+          ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
+          source ./core_unica/buildenv.sh a52xq
           ./core_unica/scripts/download_fw.sh --ignore-source --ignore-target || ./core_unica/scripts/download_fw.sh
           ./core_unica/scripts/extract_fw.sh
 
