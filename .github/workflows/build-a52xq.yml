@@ -28,13 +28,32 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git curl wget zip unzip python3 python3-pip python3-venv zstd lz4 brotli cpio libarchive-tools openjdk-21-jdk android-sdk-libsparse-utils e2fsprogs attr
 
+      - name: Cache UN1CA dependencies
+        id: cache-deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            core_unica/out/tools
+            out/tools
+          key: carbon-deps-a52xq-v1
+
       - name: Build UN1CA dependencies
+        if: steps.cache-deps.outputs.cache-hit != 'true'
         run: |
           chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
           ./core_unica/scripts/build_dependencies.sh
 
+      - name: Cache extracted firmwares
+        id: cache-fw
+        uses: actions/cache@v4
+        with:
+          path: out/fw
+          key: carbon-fw-a52xq-s23-v1
+
       - name: Download & extract firmwares
+        if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
+          chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
           source ./core_unica/buildenv.sh a52xq || true
           mkdir -p target
           ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
@@ -58,6 +77,7 @@ jobs:
 
       - name: Build UN1CA Carbon ROM
         run: |
+          chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
           ./make_carbon.sh
 
       - name: Split & Upload ROM to GitHub Release
