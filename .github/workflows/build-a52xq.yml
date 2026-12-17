@@ -45,7 +45,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          [ -f core_unica/external/make.sh ] || (rm -rf core_unica/external && git clone --depth 1 --recursive  {r} /tmp/k4 && cp -r /tmp/k4/external core_unica/external)
+          [ -f core_unica/external/make.sh ] || (rm -rf core_unica/external && git clone --depth 1 --recursive https://github.com/D3nb4gu5/k4_un1ca.git/tmp/k4 && cp -r /tmp/k4/external core_unica/external)
+
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           mkdir -p target platform
           mkdir -p unica
@@ -75,7 +76,7 @@ jobs:
           pip install requests tqdm urllib3 pycryptodomex
           pip install "git+https://github.com/martinetd/samloader.git" 
           deactivate
-          cd core_unica && cd core_unica ./external/make.sh./external/make.sh ./external/make.sh ./external/make.sh./external/make.sh cd .. && cd ..
+          
       - name: Cache extracted firmwares
         id: cache-fw
         uses: actions/cache@v4
