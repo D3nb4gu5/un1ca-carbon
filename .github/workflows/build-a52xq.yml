@@ -99,7 +99,9 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           source "$TOOLS_DIR/venv/bin/activate" || true
           SOURCE_FIRMWARE="SM-S911B/EUX/352599501234564"
+          sed -i 's/samloader -m "\$MODEL" -r "\$REGION" "\$IMEI"/samloader -m "\$MODEL" -r "\$REGION" -i "\$IMEI"/g' ./core_unica/scripts/download_fw.sh
           ./core_unica/scripts/download_fw.sh --ignore-source
+
           ./core_unica/scripts/extract_fw.sh
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
