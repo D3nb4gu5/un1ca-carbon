@@ -106,6 +106,16 @@ jobs:
           chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
           ./make_carbon.sh
 
+      - name: Split ROM zip if > 2GB
+        run: |
+          for f in out/*.zip; do
+            if [ -f "$f" ] && [ $(stat -c%s "$f") -gt 2000000000 ]; then
+              split -b 1900M -d "$f" "${f}.part"
+              rm -f "$f"
+            fi
+          done
+          ls -lh out/
+
       - name: Split & Upload ROM to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
