@@ -63,7 +63,7 @@ jobs:
           printf '#!/bin/bash\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > "$TOOLS_DIR/bin/apktool"
           chmod +x "$TOOLS_DIR/bin/apktool"
 
-          MAKE_SH=$(find . -path "*/external/make.sh" | head -n 1)
+          MAKE_SH=$(find . -path "cd core_unica */external/make.sh*/external/make.sh ./external/make.sh */external/make.sh*/external/make.sh cd .." | head -n 1)
           if [ -n "$MAKE_SH" ]; then
             sed -i 's/^APKTOOL=true/APKTOOL=false/g' "$MAKE_SH"
             sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
@@ -75,7 +75,7 @@ jobs:
           pip install requests tqdm urllib3 pycryptodomex
           pip install "git+https://github.com/martinetd/samloader.git" 
           deactivate
-          cd core_unica && ./external/make.sh && cd ..
+          cd core_unica && cd core_unica ./external/make.sh./external/make.sh ./external/make.sh ./external/make.sh./external/make.sh cd .. && cd ..
       - name: Cache extracted firmwares
         id: cache-fw
         uses: actions/cache@v4
