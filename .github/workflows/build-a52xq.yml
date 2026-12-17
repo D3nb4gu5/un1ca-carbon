@@ -101,7 +101,7 @@ jobs:
           ./core_unica/scripts/extract_fw.sh
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
-          BOOT_IMG=$(find out/fw/a52xq -name "boot.img" | head -n 1)
+          BOOT_IMG=$(find out/fw/SM-A526B* -name "boot.img" | head -n 1)
           echo "Found stock boot.img: $BOOT_IMG"
           MAGISKBOOT=$(find . -name "magiskboot" -type f | head -n 1)
           chmod +x "$MAGISKBOOT"
