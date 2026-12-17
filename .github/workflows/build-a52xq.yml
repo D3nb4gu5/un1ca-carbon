@@ -57,7 +57,7 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           mkdir -p "$TOOLS_DIR/bin"
 
-          u1="https://github.com"
+          u1="https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3"
           curl -fL --retry 3 -o "$TOOLS_DIR/bin/apktool.jar" "${u1}/apktool_3.0.3.jar"
           test -s "$TOOLS_DIR/bin/apktool.jar"
           printf '#!/bin/bash\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > "$TOOLS_DIR/bin/apktool"
