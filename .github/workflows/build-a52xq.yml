@@ -41,6 +41,10 @@ jobs:
         if: steps.cache-deps.outputs.cache-hit != 'true'
         run: |
           chmod +x make_carbon.sh core_unica/buildenv.sh core_unica/scripts/*.sh
+          mkdir -p target platform
+          ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
+          ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
+          source ./core_unica/buildenv.sh a52xq
           ./core_unica/scripts/build_dependencies.sh
 
       - name: Cache extracted firmwares
