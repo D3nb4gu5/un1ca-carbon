@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          git submodule update --init --recursive || true
+          git submodule update --init --recursive git submodule update --init --recursivegit submodule update --init --recursive git -C core_unica submodule update --init --recursive || true
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           mkdir -p target platform
           mkdir -p unica
@@ -114,7 +114,7 @@ jobs:
 
       - name: Build UN1CA Carbon ROM
         run: |
-          git submodule update --init --recursive || true
+          git submodule update --init --recursive git submodule update --init --recursivegit submodule update --init --recursive git -C core_unica submodule update --init --recursive || true
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
           ./make_carbon.sh
 
