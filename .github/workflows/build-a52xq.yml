@@ -116,10 +116,9 @@ jobs:
           unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
-          sudo apt-get update && sudo apt-get install -y erofs-utils f2fs-tools
-          H="github.com"
-          rm -rf /tmp/pt && git clone --depth=1 "https://${H}/4prep/aosp15_partition_tools.git" /tmp/pt && sudo cp -rn /tmp/pt/linux_glibc_x86_64/lib/* /usr/local/lib/ 2>/dev/null || true && sudo ldconfig && for b in lpunpack lpmake lpadd lpflash lpdump; do f=$(find /tmp/pt/linux_glibc_x86_64 -name "$b" -type f | head -n 1); [ -n "$f" ] && sudo install -m 755 "$f" "/usr/local/bin/$b" && install -m 755 "$f" "$TOOLS_DIR/bin/$b"; done
-          command -v lpdump >/dev/null 2>&1 || (rm -rf /tmp/nb && git clone --depth=1 "https://${H}/northumber/android-partition-tools_prebuilt_binaries.git" /tmp/nb && sudo install -m 755 /tmp/nb/x86_64/lpdump /usr/local/bin/lpdump && install -m 755 /tmp/nb/x86_64/lpdump "$TOOLS_DIR/bin/lpdump")
+          
+          sudo apt-get update && sudo apt-get install -y build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev
+          bash ./core_unica/external/make.sh
 
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
