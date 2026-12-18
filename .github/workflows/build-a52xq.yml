@@ -113,7 +113,7 @@ jobs:
           source "$TOOLS_DIR/venv/bin/activate" || true
           pip install gdown
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
-          gdown "1VUHnkG6HshHqv7mwx0NYVx50E9mwZP80" -O "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          gdown "1SLGa1zVOhgv8d_gTOkTK_tDE46_RfNsR" -O "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
