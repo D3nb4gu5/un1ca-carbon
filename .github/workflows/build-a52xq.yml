@@ -102,26 +102,14 @@ jobs:
         if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
           git submodule update --init --recursive
-          chmod +x make_carbon.sh core_unica/buildenv.sh || true
-          mkdir -p target platform unica
-          ln -sfn "$PWD/carbon_ours/configs" unica/configs
-          ln -sfn "$PWD/core_unica/scripts" scripts
-          ln -sfn "$PWD/core_unica/external" external
-          ln -sfn "$PWD/carbon_ours/target_a52xq" target/a52xq
-          ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
+          mkdir -p out/target/a52xq
+          ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
-          source "$TOOLS_DIR/venv/bin/activate" || true
-          pip install gdown
-          mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
-          gdown "1SLGa1zVOhgv8d_gTOkTK_tDE46_RfNsR" -O "$ODIN_DIR/SM-A526B_XSA/fw.zip"
-          unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
-          rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
-          echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools f2fsprogs build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
-          git submodule update --init --recursive
           MAKE_SH="core_unica/external/make.sh" && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
-
           ./core_unica/scripts/extract_fw.sh --ignore-source
+
+
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
