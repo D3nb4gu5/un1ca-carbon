@@ -110,8 +110,6 @@ jobs:
           echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
-          ./core_unica/scripts/extract_fw.sh --ignore-source
-
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
           BOOT_IMG=$(find out/fw/SM-A526B* -name "boot.img" | head -n 1)
