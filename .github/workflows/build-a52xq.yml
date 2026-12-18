@@ -109,7 +109,7 @@ jobs:
           MAKE_SH="external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
           H="github.com"
           [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate)
-          pip install -q --force-reinstall "git+https://${H}/salvogiangri/samloader.git"
+          pip install -q --force-reinstall "git+https://${H}/UN1CA/samloader.git"
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
           ./venv/bin/python3 -m samloader -m SM-A526B -r XSA download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
