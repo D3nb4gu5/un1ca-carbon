@@ -71,8 +71,9 @@ jobs:
             sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
           fi
           
-          chmod +x core_unica/external/make.sh
-          ./core_unica/external/make.sh || true
+          make -C core_unica/external -j$(nproc) || true
+          bash core_unica/scripts/build_dependencies.sh || true
+
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools simg2img img2simg
 
           python3 -m venv "$TOOLS_DIR/venv"
