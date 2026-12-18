@@ -79,7 +79,7 @@ jobs:
           H="github.com"
           
           pip install "git+https://${H}/ananjaser1211/samloader.git"
-          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\na=(); for x in "$@"; do [ -z "$x" ] && continue; [[ "$x" == "-O" || "$x" == "-i" ]] && continue; if [[ "$x" == "-s" ]]; then a+=("-i"); elif [[ "$x" == */*/* ]]; then a+=("-v" "$x"); else a+=("$x"); fi; done; [[ " ${a[*]} " == *" download "* ]] && a+=("-O" "."); exec "$(dirname "$0")/samloader.orig" "${a[@]}"\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
+          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\na=(); for x in "$@"; do [ -z "$x" ] && continue; [[ "$x" == "-O" ]] && continue; if [[ "$x" == "-s" ]]; then a+=("-i"); elif [[ "$x" == */*/* ]]; then a+=("-v" "$x"); else a+=("$x"); fi; done; [[ " ${a[*]} " == *" download "* ]] && a+=("-O" "."); exec "$(dirname "$0")/samloader.orig" "${a[@]}"\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
 
           deactivate
           
