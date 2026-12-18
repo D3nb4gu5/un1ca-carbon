@@ -107,7 +107,16 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
           MAKE_SH="external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
-          ./core_unica/scripts/download_fw.sh --ignore-source
+          mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
+          VER=$(samloader -m SM-A526B -r XSA checkupdate)
+          samloader -m SM-A526B -r XSA download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          FILE_ENC=$(find "$ODIN_DIR/SM-A526B_XSA" -name "*.enc*" | head -n 1)
+          samloader -m SM-A526B -r XSA decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          rm -f "$FILE_ENC"
+          unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
+          rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
+
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
 
