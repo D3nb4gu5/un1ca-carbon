@@ -119,7 +119,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y erofs-utils f2fs-tools
           H="github.com"
           
-          rm -rf /tmp/pt && git clone --depth=1 "https://${H}/Rprop/aosp15_partition_tools.git" /tmp/pt && cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo ldconfig && for b in lpdump lpunpack lpmake lpadd lpflash; do f=$(find /tmp/pt/linux_glibc_x86_64 -name "$b" -type f | head -n 1); [ -n "$f" ] && install -m 755 "$f" "$TOOLS_DIR/bin/$b"; done
+          rm -rf /tmp/pt && git clone --depth=1 "https://${H}/Rprop/aosp15_partition_tools.git" /tmp/pt && cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo ldconfig && for b in lpunpack lpmake lpadd lpflash; do f=$(find /tmp/pt/linux_glibc_x86_64 -name "$b" -type f | head -n 1); [ -n "$f" ] && install -m 755 "$f" "$TOOLS_DIR/bin/$b"; done && (curl -fL "https://${H}/syedinsaf/lpunpack_and_lpmake_static/releases/latest/download/lpdump" -o "$TOOLS_DIR/bin/lpdump" || git clone --depth=1 "https://${H}/northumber/android-partition-tools_prebuilt_binaries.git" /tmp/nb && cp /tmp/nb/x86_64/lpdump "$TOOLS_DIR/bin/lpdump") && chmod +x "$TOOLS_DIR/bin/lpdump"
 
 
           
