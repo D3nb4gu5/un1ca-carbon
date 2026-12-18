@@ -77,7 +77,7 @@ jobs:
           
           pip install requests tqdm urllib3 pycryptodomex
           G="android.googlesource.com"
-          pip install "git+https://${G}/platform/system/tools/mkbootimg"
+          git clone --depth=1 "https://${G}/platform/system/tools/mkbootimg" /tmp/mkb && install -m 755 /tmp/mkb/unpack_bootimg.py "$TOOLS_DIR/bin/unpack_bootimg" && install -m 755 /tmp/mkb/mkbootimg.py "$TOOLS_DIR/bin/mkbootimg"
 
           H="github.com"
          
