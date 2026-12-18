@@ -1,0 +1,34 @@
+name: Repack Boot Image (Blitzhagen Kernel)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  repack:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download magiskboot & base boot.img
+        run: |
+          mkdir -p work && cd work
+          H="github.com"
+          curl -fL "https://${H}/topjohnwu/Magisk/releases/download/v28.1/Magisk-v28.1.apk" -o magisk.apk
+          unzip -j magisk.apk "lib/x86_64/libmagiskboot.so" -d .
+          mv libmagiskboot.so magiskboot && chmod +x magiskboot
+          curl -fL "https://${H}/${{ github.repository }}/releases/download/boot-base/boot.img" -o boot.img
+
+      - name: Repack boot.img with Blitzhagen Kernel
+        run: |
+          cd work
+          ./magiskboot unpack boot.img
+          cp "$GITHUB_WORKSPACE/carbon_ours/kernel_a52xq/Image-dtb" kernel
+          ./magiskboot repack boot.img boot-blitzhagen-test.img
+
+      - name: Upload Repacked Boot Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-blitzhagen-test
+          path: work/boot-blitzhagen-test.img
+          
