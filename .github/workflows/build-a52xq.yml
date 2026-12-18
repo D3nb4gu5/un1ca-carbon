@@ -75,7 +75,7 @@ jobs:
           source "$TOOLS_DIR/venv/bin/activate"
           pip install --upgrade pip
           pip install requests tqdm urllib3 pycryptodomex
-          pip install "git+https://github./martinetd/samloader.git.com"
+          pip install samloader
           mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env python3\nimport sys, os\nargs = sys.argv[1:]\nnew_args = []\ni = 0\nwhile i < len(args):\n    if args[i] in ("-m", "-r", "-i", "-v", "-O", "-o") and i + 1 < len(args):\n        new_args.extend([args[i], args[i+1]])\n        i += 2\n    elif args[i] not in ("download", "checkupdate", "decrypt", "-h", "--help") and not args[i].startswith("-") and "-i" not in args:\n        new_args.extend(["-i", args[i]])\n        i += 1\n    else:\n        new_args.append(args[i])\n        i += 1\nos.execv(os.path.join(os.path.dirname(__file__), "samloader.orig"), ["samloader.orig"] + new_args)\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
 
           
