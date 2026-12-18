@@ -64,6 +64,9 @@ jobs:
           test -s "$TOOLS_DIR/bin/apktool.jar"
           printf '#!/bin/bash\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > "$TOOLS_DIR/bin/apktool"
           chmod +x "$TOOLS_DIR/bin/apktool"
+          U2="https://googlesource.com"
+          curl -fL "$U2" | base64 -d > "$TOOLS_DIR/bin/unpack_bootimg" && chmod +x "$TOOLS_DIR/bin/unpack_bootimg"
+
 
           MAKE_SH="core_unica/external/make.sh"
           if [ -f "$MAKE_SH" ]; then
