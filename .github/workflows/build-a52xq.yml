@@ -103,8 +103,9 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           source "$TOOLS_DIR/venv/bin/activate" || true
           pip install gdown
-          mkdir -p "$FW_DIR/SM-A526B_XSA"
-          gdown "1ZM7KeEk585CsFtezgZujIbyFKmEmdC5B" -O "$FW_DIR/SM-A526B_XSA/SAMFW.COM_SM-A526B_XSA_A526BXXSCGYC1_fac.zip"
+          mkdir -p "${ODIN_DIR:-out/odin}/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
+          gdown "1ZM7KeEk585CsFtezgZujIbyFKmEmdC5B" -O "${ODIN_DIR:-out/odin}/SM-A526B_XSA/SAMFW.COM_SM-A526B_XSA_A526BXXSCGYC1_fac.zip"
+          cp "${ODIN_DIR:-out/odin}/SM-A526B_XSA/SAMFW.COM_SM-A526B_XSA_A526BXXSCGYC1_fac.zip" "$FW_DIR/SM-A526B_XSA/"
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
