@@ -79,9 +79,8 @@ jobs:
           H="github.com"
           
           pip install "git+https://${H}/samloader/samloader.git"
-          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\na=(); for x in "$@"; do [ -z "$x" ] && continue; [[ "$x" =~ ^[A-Z0-9]{11}$ && "$x" != SM-* ]] && continue; if [[ "$x" == */*/* ]]; then a+=("-v" "$x");
+          
           mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\na=(); for x in "$@"; do [ -z "$x" ] && continue; [[ "$x" =~ ^[A-Z0-9]{11}$ && "$x" != SM-* ]] && continue; if [[ "$x" == */*/* ]]; then a+=("-v" "$x"); else a+=("$x"); fi; done; exec "$(dirname "$0")/samloader.orig" "${a[@]}"\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
-
 
           deactivate
           
