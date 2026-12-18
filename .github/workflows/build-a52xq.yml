@@ -89,13 +89,12 @@ jobs:
         with:
           path: out/fw
           key: carbon-fw-a52xq-s23-v1
-
+          
       - name: Download & extract firmwares
         if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
-          mkdir -p target platform
-          mkdir -p unica
+          mkdir -p target platform unica
           ln -sfn "$PWD/carbon_ours/configs" unica/configs
           ln -sfn "$PWD/core_unica/scripts" scripts
           ln -sfn "$PWD/core_unica/external" external
@@ -103,12 +102,11 @@ jobs:
           ln -sfn "$PWD/core_unica/platform/sm7225" platform/sm7225
           source ./core_unica/buildenv.sh a52xq
           source "$TOOLS_DIR/venv/bin/activate" || true
-          SOURCE_FIRMWARE="SM-S911B/EUX/352599501234564"
-
-
-          ./core_unica/scripts/download_fw.sh --ignore-source
-
+          pip install gdown
+          mkdir -p "$FW_DIR/SM-A526B_XSA"
+          gdown "1ZM7KeEk585CsFtezgZujIbyFKmEmdC5B" -O "$FW_DIR/SM-A526B_XSA/SAMFW.COM_SM-A526B_XSA_A526BXXSCGYC1_fac.zip"
           ./core_unica/scripts/extract_fw.sh
+
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
