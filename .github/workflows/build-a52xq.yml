@@ -111,9 +111,9 @@ jobs:
           [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate && pip install -q "git+https://${H}/ananjaser1211/samloader.git")
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 354169960511124 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
           FILE_ENC=$(find "$ODIN_DIR/SM-A526B_XSA" -name "*.enc*" | head -n 1)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 354169960511124 decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           rm -f "$FILE_ENC"
           unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
