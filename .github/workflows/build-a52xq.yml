@@ -73,8 +73,8 @@ jobs:
           
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools e2fsprogs brotli lz4 zip unzip p7zip-full
           H="github.com"
-          git clone --depth=1 "https://${H}/Rprop/aosp15_partition_tools.git" /tmp/pt && install -m 755 /tmp/pt/linux_glibc_x86_64/* "$TOOLS_DIR/bin/"
-          [ ! -f "$TOOLS_DIR/bin/lpdump" ] && git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lp && (cd /tmp/lp && bash make.sh) && install -m 755 /tmp/lp/bin/* "$TOOLS_DIR/bin/"
+          git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lp && (cd /tmp/lp && bash make.sh) && install -m 755 /tmp/lp/bin/* "$TOOLS_DIR/bin/"
+          sudo apt-get install -y libc++-dev libc++abi-dev
 
           python3 -m venv "$TOOLS_DIR/venv"
           source "$TOOLS_DIR/venv/bin/activate"
