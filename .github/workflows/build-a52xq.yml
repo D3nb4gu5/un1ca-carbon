@@ -118,7 +118,9 @@ jobs:
           echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
           sudo apt-get update && sudo apt-get install -y erofs-utils f2fs-tools
           H="github.com"
-          rm -rf /tmp/lp && git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lp && (cd /tmp/lp && bash make.sh) && install -m 755 /tmp/lp/bin/* "$TOOLS_DIR/bin/"
+          
+          rm -rf /tmp/pt && git clone --depth=1 "https://${H}/Rprop/aosp15_partition_tools.git" /tmp/pt && cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo cp -rn /tmp/pt/linux_glibc_x86_64/lib*/* /usr/local/lib/ 2>/dev/null || true && sudo ldconfig && for b in lpdump lpunpack lpmake lpadd lpflash; do f=$(find /tmp/pt/linux_glibc_x86_64 -name "$b" -type f | head -n 1); [ -n "$f" ] && install -m 755 "$f" "$TOOLS_DIR/bin/$b"; done
+
 
           
           ./core_unica/scripts/extract_fw.sh --ignore-source
