@@ -105,8 +105,7 @@ jobs:
           pip install gdown
           mkdir -p "$FW_DIR/SM-A526B_XSA"
           gdown "1ZM7KeEk585CsFtezgZujIbyFKmEmdC5B" -O "$FW_DIR/SM-A526B_XSA/SAMFW.COM_SM-A526B_XSA_A526BXXSCGYC1_fac.zip"
-          ./core_unica/scripts/extract_fw.sh
-
+          ./core_unica/scripts/extract_fw.sh --ignore-source
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
