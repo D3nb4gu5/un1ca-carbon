@@ -71,10 +71,10 @@ jobs:
             sed -i 's/^SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH"
           fi
           
-          make -C core_unica/external -j$(nproc) || true
-          bash core_unica/scripts/build_dependencies.sh || true
-
-          sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools simg2img img2simg
+          sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools e2fsprogs cmake ninja-build clang zlib1g-dev libssl-dev
+          H="github.com"
+          git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lp && make -C /tmp/lp -j$(nproc) && install -m 755 /tmp/lp/bin/* "$TOOLS_DIR/bin/"
+          git clone --depth=1 "https://${H}/ananjaser1211/lpdump.git" /tmp/lpd && make -C /tmp/lpd -j$(nproc) && install -m 755 /tmp/lpd/lpdump "$TOOLS_DIR/bin/"
 
           python3 -m venv "$TOOLS_DIR/venv"
           source "$TOOLS_DIR/venv/bin/activate"
