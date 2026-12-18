@@ -78,9 +78,9 @@ jobs:
           pip install requests tqdm urllib3 pycryptodomex
           H="github.com"
           
-          B="https://${H}/zacharee/SamloaderKotlin/releases/latest/download/bifrost-linux-x64.zip"
-          curl -fL "$B" -o "$TOOLS_DIR/bifrost.zip" && unzip -o "$TOOLS_DIR/bifrost.zip" -d "$TOOLS_DIR/bifrost"
-          printf '#!/usr/bin/env bash\nM=""; R=""; V=""; D="."\nwhile [[ $# -gt 0 ]]; do case "$1" in -m) M="$2"; shift 2;; -r) R="$2"; shift 2;; -v) V="$2"; shift 2;; -O) D="$2"; shift 2;; *) [[ "$1" == */*/* ]] && V="$1"; shift;; esac; done\nBIN=$(find "'"$TOOLS_DIR"'/bifrost" -type f -executable | head -n 1)\n"$BIN" download -m "$M" -r "$R" -v "$V" -o "$D"\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
+          pip install "git+https://${H}/ananjaser1211/samloader.git"
+          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env bash\na=(); for x in "$@"; do [ -z "$x" ] && continue; [[ "$x" == "-O" || "$x" == "-i" || "$x" == "-s" ]] && continue; [[ "$x" =~ ^[A-Z0-9]{11}$ && "$x" != SM-* ]] && continue; if [[ "$x" == */*/* ]]; then a+=("-v" "$x"); else a+=("$x"); fi; done; [[ " ${a[*]} " == *" download "* ]] && a+=("-O" "."); exec "$(dirname "$0")/samloader.orig" "${a[@]}"\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
+
 
           deactivate
           
