@@ -114,9 +114,9 @@ jobs:
 
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(samloader -m SM-A526B -r XSA checkupdate)
-          samloader -m SM-A526B -r XSA download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          samloader -m SM-A526B -r XSA -i 35461211 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
           FILE_ENC=$(find "$ODIN_DIR/SM-A526B_XSA" -name "*.enc*" | head -n 1)
-          samloader -m SM-A526B -r XSA decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          samloader -m SM-A526B -r XSA -i 35461211 decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           rm -f "$FILE_ENC"
           unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
