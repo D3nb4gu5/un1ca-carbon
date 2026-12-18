@@ -79,7 +79,9 @@ jobs:
           H="github.com"
           pip install "git+https://${H}/martinetd/samloader.git"
 
-          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env python3\nimport sys, os\na = sys.argv[1:]\nsn = [x for x in a if len(x) in (11,15) and x.isalnum() and not x.startswith("SM-")]\na = [x for x in a if x not in sn and x != "-i"]\nif sn: a = ["-i", sn[0]] + a\nos.execv(os.path.join(os.path.dirname(__file__), "samloader.orig"), ["samloader.orig"] + a)\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
+          mv "$TOOLS_DIR/venv/bin/samloader" "$TOOLS_DIR/venv/bin/samloader.orig" && printf '#!/usr/bin/env python3\nimport sys, os\na = [x for x in sys.argv[1:] if x.strip()]\nsn = [x for x in a if len(x) in (11,15) and x.isalnum() and not x.startswith("SM-")]\na = [x for x in a if x not in sn and x != "-i"]\nif sn: a = ["-i", sn[0]] + a\nos.execv(os.path.join(os.path.dirname(__file__), "samloader.orig"), ["samloader.orig"] + a)\n' > "$TOOLS_DIR/venv/bin/samloader" && chmod +x "$TOOLS_DIR/venv/bin/samloader"
+
+
 
           
           deactivate
