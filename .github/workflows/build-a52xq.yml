@@ -78,7 +78,7 @@ jobs:
           pip install requests tqdm urllib3 pycryptodomex
           H="github.com"
           
-          pip install "git+https://${H}/salvogiangri/samloader.git"
+          pip install "git+https://${H}/samloader/samloader.git"
 
           deactivate
           
