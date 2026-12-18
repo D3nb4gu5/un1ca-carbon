@@ -108,13 +108,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
           MAKE_SH="external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
           H="github.com"
-          [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate)
-          pip install -q --force-reinstall "git+https://${H}/UN1CA/samloader.git"
+          [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate && pip install -q "git+https://${H}/ananjaser1211/samloader.git")
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
           FILE_ENC=$(find "$ODIN_DIR/SM-A526B_XSA" -name "*.enc*" | head -n 1)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 decrypt -v "$VER" -i "$FILE_ENC" -o "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           rm -f "$FILE_ENC"
           unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
