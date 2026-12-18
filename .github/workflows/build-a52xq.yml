@@ -106,9 +106,9 @@ jobs:
           ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
-          MAKE_SH="core_unica/external/make.sh" && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
+          MAKE_SH="external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
+          ./core_unica/scripts/download_fw.sh --ignore-source
           ./core_unica/scripts/extract_fw.sh --ignore-source
-
 
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
