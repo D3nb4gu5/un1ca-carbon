@@ -117,7 +117,7 @@ jobs:
           rm -f "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           echo -n "A526BXXSCGYC1/A526BOLMCGYC1/A526BXXSCGYC1" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
           
-          sudo apt-get update && sudo apt-get install -y build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev
+          sudo apt-get update && sudo apt-get install -y erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev
           bash ./core_unica/external/make.sh
 
           ./core_unica/scripts/extract_fw.sh --ignore-source
