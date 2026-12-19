@@ -168,7 +168,8 @@ jobs:
           source "$TOOLS_DIR/venv/bin/activate" || true
           pip install -q gdown brotli
           mkdir -p /tmp/dm1q "$FW_DIR/SM-S911B_EUX"
-          gdown --id "1uz2626y9vmr41hf3B3-ja9JbFrRYWu69" -O /tmp/dm1q/rom.zip
+          gdown --fuzzy "https://drive.google.com/file/d/1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69/view?usp=sharing" -O /tmp/dm1q/rom.zip
+
           unzip -o /tmp/dm1q/rom.zip -d /tmp/dm1q/extracted
           rm -f /tmp/dm1q/rom.zip
           for p in system product system_ext; do
