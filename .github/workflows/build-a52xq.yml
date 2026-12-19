@@ -137,13 +137,13 @@ jobs:
         run: |
           BOOT_IMG=$(find out/fw/SM-A526B* -name "boot.img" | head -n 1)
           echo "Found stock boot.img: $BOOT_IMG"
-          MAGISKBOOT=$(find . -name "magiskboot" -type f | head -n 1)
+          H="github.com" && curl -fL "https://${H}/topjohnwu/Magisk/releases/download/v28.1/Magisk-v28.1.apk" -o /tmp/magisk.apk && unzip -p /tmp/magisk.apk lib/x86_64/libmagiskboot.so > /tmp/magiskboot && MAGISKBOOT="/tmp/magiskboot"
           chmod +x "$MAGISKBOOT"
           mkdir -p kernel_repack && cd kernel_repack
           cp "$OLDPWD/$BOOT_IMG" boot.img
-          "$OLDPWD/$MAGISKBOOT" unpack boot.img
+          "$MAGISKBOOT" unpack boot.img
           cp "$OLDPWD/carbon_ours/kernel_a52xq/Image-dtb" kernel
-          "$OLDPWD/$MAGISKBOOT" repack boot.img new-boot.img
+          "$MAGISKBOOT" repack boot.img new-boot.img
           cp new-boot.img "$OLDPWD/$BOOT_IMG"
           cd "$OLDPWD" && rm -rf kernel_repack
           echo "Successfully repacked boot.img with Blitzhagen Android 17 kernel!"
