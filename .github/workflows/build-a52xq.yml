@@ -112,7 +112,7 @@ jobs:
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
            VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 358106526139321 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
           unzip -o "$ODIN_DIR/SM-A526B_XSA/"*.zip -d "$ODIN_DIR/SM-A526B_XSA/"
           rm -f "$ODIN_DIR/SM-A526B_XSA/"*.zip
           echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
