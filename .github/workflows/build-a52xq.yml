@@ -161,7 +161,10 @@ jobs:
           for p in system product system_ext; do
             if [ -f "/tmp/dm1q/extracted/${p}.new.dat.br" ]; then
               brotli -d "/tmp/dm1q/extracted/${p}.new.dat.br" -o "/tmp/dm1q/extracted/${p}.new.dat"
-              python3 -c 'import sys; tl=open(sys.argv[1]).read().splitlines(); dat=open(sys.argv[2],"rb"); out=open(sys.argv[3],"wb"); [ (out.seek(int(b.split("-")[0])*4096), out.write(dat.read((int(b.split("-")[1])-int(b.split("-")[0]))*4096))) for l in tl[4:] if l.startswith("new ") for b in l.split()[1].split(",") ]' "/tmp/dm1q/extracted/${p}.transfer.list" "/tmp/dm1q/extracted/${p}.new.dat" "$FW_DIR/SM-S911B_EUX/${p}.img"
+              H="github.com" && [ ! -f /tmp/sdat2img/sdat2img.py ] && rm -rf /tmp/sdat2img && git clone --depth=1 "https://${H}/xpirt/sdat2img.git" /tmp/sdat2img
+              python3 /tmp/sdat2img/sdat2img.py "/tmp/dm1q/extracted/${p}.transfer.list" "/tmp/dm1q/extracted/${p}.new.dat" "$FW_DIR/SM-S911B_EUX/${p}.img"
+
+
             elif [ -f "/tmp/dm1q/extracted/${p}.img" ]; then
               mv "/tmp/dm1q/extracted/${p}.img" "$FW_DIR/SM-S911B_EUX/${p}.img"
             fi
