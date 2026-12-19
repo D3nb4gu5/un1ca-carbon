@@ -117,6 +117,8 @@ jobs:
           rm -f "$ODIN_DIR/SM-A526B_XSA/"*.zip
           echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
 
+          find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
+          export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
 
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
