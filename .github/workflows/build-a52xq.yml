@@ -152,8 +152,10 @@ jobs:
         run: |
           git submodule update --init --recursive
           chmod +x make_carbon.sh core_unica/buildenv.sh || true
+          sed -i 's|source buildenv.sh|source ./buildenv.sh|g' make_carbon.sh
+          sed -i 's|\[ ! -f "buildenv.sh" \]|\[ ! -f "buildenv.sh" \] \&\& \[ ! -f "core_unica/buildenv.sh" \]|g' core_unica/buildenv.sh
           ./make_carbon.sh
-
+          
 
       - name: Split ROM zip if > 2GB
         run: |
