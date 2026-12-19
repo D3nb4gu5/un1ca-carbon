@@ -123,5 +123,6 @@ echo "Starting ROM build for $TARGET_DEVICE..."
 echo ""
 
 cd "$ROOT_DIR"
+unset SRC_DIR
 source "$ROOT_DIR/core_unica/buildenv.sh" "$TARGET_DEVICE"
 exec "$ROOT_DIR/scripts/make_rom.sh" -r -f "${CLEAN_ARGS[@]}"
