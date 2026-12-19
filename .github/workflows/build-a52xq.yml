@@ -91,16 +91,9 @@ jobs:
 
           deactivate
           
-      - name: Cache extracted firmwares
-        id: cache-fw
-        uses: actions/cache@v4
-        with:
-          path: out/fw
-          key: carbon-fw-a52xq-s23-v1
-          
-      - name: Cache raw ODIN firmware
+      - name: Restore raw ODIN firmware cache
         id: cache-odin
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: out/odin/SM-A526B_XSA
           key: odin-a526b-xsa-v1
@@ -119,6 +112,13 @@ jobs:
           ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
           mv "$ODIN_DIR/SM-A526B_XSA/"*.zip "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
+
+      - name: Save raw ODIN firmware cache immediately
+        if: steps.cache-odin.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: out/odin/SM-A526B_XSA
+          key: odin-a526b-xsa-v1
 
       - name: Extract firmwares
         run: |
