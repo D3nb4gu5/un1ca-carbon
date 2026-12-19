@@ -98,7 +98,31 @@ jobs:
           path: out/fw
           key: carbon-fw-a52xq-s23-v1
           
-      - name: Download & extract firmwares
+      - name: Cache raw ODIN firmware
+        id: cache-odin
+        if: steps.cache-fw.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: out/odin/SM-A526B_XSA
+          key: odin-a526b-xsa-v1
+
+      - name: Download raw ODIN firmware
+        if: steps.cache-fw.outputs.cache-hit != 'true' && steps.cache-odin.outputs.cache-hit != 'true'
+        run: |
+          git submodule update --init --recursive
+          mkdir -p out/target/a52xq
+          ln -sfn a52xq out/target/a52sxq
+          source ./core_unica/buildenv.sh a52xq
+          H="github.com"
+          [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate && pip install -q "git+https://${H}/ananjaser1211/samloader.git")
+          mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
+          VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
+          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
+          unzip -o "$ODIN_DIR/SM-A526B_XSA/"*.zip -d "$ODIN_DIR/SM-A526B_XSA/"
+          rm -f "$ODIN_DIR/SM-A526B_XSA/"*.zip
+          echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
+
+      - name: Extract firmwares
         if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
           git submodule update --init --recursive
@@ -107,20 +131,10 @@ jobs:
           source ./core_unica/buildenv.sh a52xq
           sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
           MAKE_SH="external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
-          H="github.com"
-          [ -f "venv/bin/activate" ] && source venv/bin/activate || (python3 -m venv venv && source venv/bin/activate && pip install -q "git+https://${H}/ananjaser1211/samloader.git")
-          mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
-          VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
-           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
-          ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
-          unzip -o "$ODIN_DIR/SM-A526B_XSA/"*.zip -d "$ODIN_DIR/SM-A526B_XSA/"
-          rm -f "$ODIN_DIR/SM-A526B_XSA/"*.zip
-          echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
-
           find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
           export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
-
           ./core_unica/scripts/extract_fw.sh --ignore-source
+
 
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
