@@ -126,11 +126,11 @@ jobs:
           mkdir -p out/target/a52xq
           ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
-          ./core_unica/scripts/build_dependencies.sh
-          find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
-          export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
+          sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools
+          H="github.com" && rm -rf /tmp/lpsrc && git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lpsrc && sed -i '1i #include <algorithm>' /tmp/lpsrc/liblp/utility.cpp && (cd /tmp/lpsrc && bash make.sh) && sudo cp -f /tmp/lpsrc/bin/* /usr/local/bin/
           [ -f "$ODIN_DIR/SM-A526B_XSA/fw.zip" ] && unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           ./core_unica/scripts/extract_fw.sh --ignore-source
+
 
       - name: Inject Blitzhagen Android 17 Kernel into a52xq boot.img
         run: |
