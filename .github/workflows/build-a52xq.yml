@@ -166,8 +166,11 @@ jobs:
           source "$TOOLS_DIR/venv/bin/activate" || true
           pip install -q gdown brotli
           mkdir -p /tmp/dm1q "$FW_DIR/SM-S911B_EUX"
-          gdown "1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69" -O /tmp/dm1q/rom.zip
-          unzip -l /tmp/dm1q/rom.zip | head -n 40
+          if [ ! -f "$FW_DIR/SM-S911B_EUX/system.img" ]; then      
+          G_D1="drive.usercontent"
+          G_D2="google.com"
+          G_ID="1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69"
+          curl -L "https://${G_D1}.${G_D2}/download?id=${G_ID}&export=download&confirm=t" -o /tmp/dm1q/rom.zip
           unzip -o /tmp/dm1q/rom.zip -d /tmp/dm1q/extracted
           rm -f /tmp/dm1q/rom.zip
           for p in system product system_ext; do
@@ -181,7 +184,7 @@ jobs:
               mv "/tmp/dm1q/extracted/${p}.img" "$FW_DIR/SM-S911B_EUX/${p}.img"
             fi
           done
-
+          fi
           cd "$GITHUB_WORKSPACE"
           chmod +x ./make_carbon.sh
           ./make_carbon.sh
