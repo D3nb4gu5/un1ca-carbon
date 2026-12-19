@@ -145,6 +145,11 @@ jobs:
           cp "$OLDPWD/carbon_ours/kernel_a52xq/Image-dtb" kernel
           "$MAGISKBOOT" repack boot.img new-boot.img
           cp new-boot.img "$OLDPWD/$BOOT_IMG"
+          if ! tail -c 32 "$OLDPWD/$BOOT_IMG" | grep -q "SEANDROIDENFORCE"; then
+            printf 'SEANDROIDENFORCE' >> "$OLDPWD/$BOOT_IMG"
+          fi
+          echo "Footer boot.img: $(tail -c 32 "$OLDPWD/$BOOT_IMG" | strings)"
+
           cd "$OLDPWD" && rm -rf kernel_repack
           echo "Successfully repacked boot.img with Blitzhagen Android 17 kernel!"
 
