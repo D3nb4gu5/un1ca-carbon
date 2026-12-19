@@ -126,7 +126,9 @@ jobs:
           mkdir -p out/target/a52xq
           ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
-          sudo add-apt-repository -y universe && sudo apt-get update && sudo apt-get install -y lpdump lpunpack lpmake android-sdk-libsparse-utils erofs-utils f2fs-tools
+          sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools
+          H="github.com" && curl -fsSL "https://${H}/LonelyFool/lpunpack_and_lpmake/releases/download/v1.0/lpunpack_and_lpmake-x86_64-linux-gnu.tar.gz" -o /tmp/lp.tar.gz && sudo tar -xzf /tmp/lp.tar.gz -C /usr/local/bin/ || (git clone --depth=1 "https://${H}/LonelyFool/lpunpack_and_lpmake.git" /tmp/lpsrc && make -C /tmp/lpsrc && sudo cp -f /tmp/lpsrc/bin/* /usr/local/bin/)
+          
           mkdir -p "$TOOLS_DIR" && find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
           export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
           [ -f "$ODIN_DIR/SM-A526B_XSA/fw.zip" ] && unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
