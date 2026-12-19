@@ -148,17 +148,27 @@ jobs:
           cd "$OLDPWD" && rm -rf kernel_repack
           echo "Successfully repacked boot.img with Blitzhagen Android 17 kernel!"
 
-          
       - name: Build UN1CA Carbon ROM
         run: |
-          git submodule update --init --recursive
-          chmod +x make_carbon.sh core_unica/buildenv.sh || true
-          sed -i 's|echo "Couldn'\''t locate the top of the tree.*|true|g' core_unica/buildenv.sh
-          sed -i 's|exit 1|true|g' core_unica/buildenv.sh
+          source ./core_unica/buildenv.sh a52xq
+          source "$TOOLS_DIR/venv/bin/activate" || true
+          pip install -q gdown brotli
+          mkdir -p /tmp/dm1q "$FW_DIR/SM-S911B_EUX"
+          gdown "1uz2626y9vmr4lhf3B3-ja9JbFrRYWu69" -O /tmp/dm1q/rom.zip
+          unzip -l /tmp/dm1q/rom.zip | head -n 40
+          unzip -o /tmp/dm1q/rom.zip -d /tmp/dm1q/extracted
+          rm -f /tmp/dm1q/rom.zip
+          for p in system product system_ext; do
+            if [ -f "/tmp/dm1q/extracted/${p}.new.dat.br" ]; then
+              brotli -d "/tmp/dm1q/extracted/${p}.new.dat.br" -o "/tmp/dm1q/extracted/${p}.new.dat"
+              python3 -c 'import sys; tl=open(sys.argv[1]).read().splitlines(); dat=open(sys.argv[2],"rb"); out=open(sys.argv[3],"wb"); [ (out.seek(int(b.split("-")[0])*4096), out.write(dat.read((int(b.split("-")[1])-int(b.split("-")[0]))*4096))) for l in tl[4:] if l.startswith("new ") for b in l.split()[1].split(",") ]' "/tmp/dm1q/extracted/${p}.transfer.list" "/tmp/dm1q/extracted/${p}.new.dat" "$FW_DIR/SM-S911B_EUX/${p}.img"
+            elif [ -f "/tmp/dm1q/extracted/${p}.img" ]; then
+              mv "/tmp/dm1q/extracted/${p}.img" "$FW_DIR/SM-S911B_EUX/${p}.img"
+            fi
+          done
           ./make_carbon.sh
 
           
-
       - name: Split ROM zip if > 2GB
         run: |
           for f in out/*.zip; do
