@@ -130,10 +130,10 @@ jobs:
           ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
           
-          sudo apt-get update && sudo apt-get install -y android-sdk-libsparse-utils erofs-utils f2fs-tools build-essential cmake clang ninja-build pkg-config libssl-dev zlib1g-dev liblz4-dev libzstd-dev libext2fs-dev protobuf-compiler libprotobuf-dev libc++-dev libc++abi-dev
+          sudo add-apt-repository -y universe && sudo apt-get update && sudo apt-get install -y lpdump lpunpack lpmake android-sdk-libsparse-utils erofs-utils f2fs-tools
+          
+          mkdir -p "$TOOLS_DIR" && find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
 
-          MAKE_SH="core_unica/external/make.sh" && [ -f "$MAKE_SH" ] && sed -i 's/APKTOOL=true/APKTOOL=false/g' "$MAKE_SH" && sed -i 's/SIGNAPK=false/SIGNAPK=true/g' "$MAKE_SH" && bash "$MAKE_SH"
-          find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
           export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
