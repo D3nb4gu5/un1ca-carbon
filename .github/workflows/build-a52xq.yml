@@ -169,8 +169,12 @@ jobs:
               mv "/tmp/dm1q/extracted/${p}.img" "$FW_DIR/SM-S911B_EUX/${p}.img"
             fi
           done
-          ln -sf core_unica/buildenv.sh buildenv.sh
+
+          cd "$GITHUB_WORKSPACE"
+          chmod +x ./make_carbon.sh
           ./make_carbon.sh
+
+          
 
           
       - name: Split ROM zip if > 2GB
