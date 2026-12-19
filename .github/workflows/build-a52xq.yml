@@ -169,6 +169,7 @@ jobs:
               mv "/tmp/dm1q/extracted/${p}.img" "$FW_DIR/SM-S911B_EUX/${p}.img"
             fi
           done
+          ln -sf core_unica/buildenv.sh buildenv.sh
           ./make_carbon.sh
 
           
