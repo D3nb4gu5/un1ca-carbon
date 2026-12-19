@@ -100,14 +100,13 @@ jobs:
           
       - name: Cache raw ODIN firmware
         id: cache-odin
-        if: steps.cache-fw.outputs.cache-hit != 'true'
         uses: actions/cache@v4
         with:
           path: out/odin/SM-A526B_XSA
           key: odin-a526b-xsa-v1
 
       - name: Download raw ODIN firmware
-        if: steps.cache-fw.outputs.cache-hit != 'true' && steps.cache-odin.outputs.cache-hit != 'true'
+        if: steps.cache-odin.outputs.cache-hit != 'true'
         run: |
           git submodule update --init --recursive
           mkdir -p out/target/a52xq
@@ -118,23 +117,19 @@ jobs:
           mkdir -p "$ODIN_DIR/SM-A526B_XSA" "$FW_DIR/SM-A526B_XSA"
           VER=$(./venv/bin/python3 -m samloader -m SM-A526B -r XSA checkupdate)
           ./venv/bin/python3 -m samloader -m SM-A526B -r XSA -i 351739520306018 download -v "$VER" -O "$ODIN_DIR/SM-A526B_XSA"
-          unzip -o "$ODIN_DIR/SM-A526B_XSA/"*.zip -d "$ODIN_DIR/SM-A526B_XSA/"
-          rm -f "$ODIN_DIR/SM-A526B_XSA/"*.zip
+          mv "$ODIN_DIR/SM-A526B_XSA/"*.zip "$ODIN_DIR/SM-A526B_XSA/fw.zip"
           echo -n "$VER" > "$ODIN_DIR/SM-A526B_XSA/.downloaded"
 
       - name: Extract firmwares
-        if: steps.cache-fw.outputs.cache-hit != 'true'
         run: |
           git submodule update --init --recursive
           mkdir -p out/target/a52xq
           ln -sfn a52xq out/target/a52sxq
           source ./core_unica/buildenv.sh a52xq
-          
           sudo add-apt-repository -y universe && sudo apt-get update && sudo apt-get install -y lpdump lpunpack lpmake android-sdk-libsparse-utils erofs-utils f2fs-tools
-          
           mkdir -p "$TOOLS_DIR" && find "$TOOLS_DIR" -type f -executable -exec sudo cp -f {} /usr/local/bin/ \;
-
           export PATH="$TOOLS_DIR:$TOOLS_DIR/bin:/usr/local/bin:$PATH"
+          [ -f "$ODIN_DIR/SM-A526B_XSA/fw.zip" ] && unzip -o "$ODIN_DIR/SM-A526B_XSA/fw.zip" -d "$ODIN_DIR/SM-A526B_XSA/"
           ./core_unica/scripts/extract_fw.sh --ignore-source
 
 
