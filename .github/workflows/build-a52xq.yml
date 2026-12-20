@@ -190,15 +190,16 @@ jobs:
           path: out/fw/SM-S911B_EUX
           key: dm1q-carbon-fw-v1
 
-      
       - name: Build UN1CA Carbon ROM
         run: |
           cd "$GITHUB_WORKSPACE"
           chmod +x ./make_carbon.sh ./scripts/make_rom.sh ./core_unica/buildenv.sh || true
           sed -n '1,123p' ./make_carbon.sh > /tmp/link_tree.sh && bash /tmp/link_tree.sh
-          cp -f core_unica/buildenv.sh buildenv.sh
+          ln -sfn "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/core_unica/out"
+          cd "$GITHUB_WORKSPACE/core_unica"
           source ./buildenv.sh a52xq
           ./scripts/make_rom.sh -r -f
+
 
 
       - name: Split ROM zip if > 2GB
