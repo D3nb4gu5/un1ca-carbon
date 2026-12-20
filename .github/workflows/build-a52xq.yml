@@ -196,6 +196,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           chmod +x ./make_carbon.sh ./scripts/make_rom.sh ./core_unica/buildenv.sh || true
           sed -n '1,123p' ./make_carbon.sh > /tmp/link_tree.sh && bash /tmp/link_tree.sh
+          ln -sfn core_unica/buildenv.sh buildenv.sh
           source ./core_unica/buildenv.sh a52xq
           ./scripts/make_rom.sh -r -f
 
