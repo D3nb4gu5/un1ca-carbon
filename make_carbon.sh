@@ -15,7 +15,7 @@
 
 set -eo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(pwd)"
 TARGET_DEVICE="a52xq"
 
 # Configurable Telemetry Debloater (default: true)
