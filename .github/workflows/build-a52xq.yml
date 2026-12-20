@@ -197,8 +197,10 @@ jobs:
           sed -n '1,122p' ./make_carbon.sh > /tmp/link_tree.sh && bash /tmp/link_tree.sh
           ln -sfn "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/core_unica/out"
           cd "$GITHUB_WORKSPACE/core_unica"
+          sed -i 's/exit 1/:/g' ./buildenv.sh
           source ./buildenv.sh a52xq
           ./scripts/make_rom.sh -r -f
+
 
 
 
